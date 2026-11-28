@@ -1,0 +1,16 @@
+configuration:
+  oauth_token:
+    name: Jeton OAuth Claude (optionnel)
+    description: Jeton longue durée obtenu avec « claude setup-token » (abonnement Pro/Max). Laisse vide pour te connecter avec /login dans le terminal.
+  autostart_claude:
+    name: Lancer Claude Code à l'ouverture
+    description: Démarre Claude Code directement dans /homeassistant à l'ouverture du panneau.
+  auto_check_config:
+    name: Vérifier la config après chaque édition
+    description: Lance la vérification de configuration HA après chaque modification d'un fichier YAML et renvoie les erreurs à Claude.
+  protect_secrets:
+    name: Protéger les secrets
+    description: Interdit à Claude de lire secrets.yaml et les fichiers d'authentification de .storage.
+  extra_allowed_commands:
+    name: Commandes autorisées sans confirmation
+    description: Préfixes de commandes shell que Claude peut lancer sans te demander (ex. « git status »).

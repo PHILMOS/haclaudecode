@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Session lancée dans tmux : démarre Claude Code dans /homeassistant, puis un shell.
+[ -f /etc/profile.d/claude-code.sh ] && . /etc/profile.d/claude-code.sh
+cd "${HA_CONFIG_DIR:-/homeassistant}" || cd /
+if [ "${CLAUDE_AUTOSTART:-1}" = "1" ]; then
+  claude
+  echo
+  echo "Claude Code s'est arrêté. Tape « claude » pour relancer, « claude -c » pour reprendre la dernière conversation."
+fi
+exec bash -l

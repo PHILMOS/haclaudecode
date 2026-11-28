@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Redémarre Home Assistant Core, uniquement si la config est valide.
+set -euo pipefail
+ha-check
+ha-api POST /core/restart >/dev/null
+echo "Redémarrage de Home Assistant demandé."

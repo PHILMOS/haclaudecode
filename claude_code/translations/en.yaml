@@ -1,0 +1,16 @@
+configuration:
+  oauth_token:
+    name: Claude OAuth token (optional)
+    description: Long-lived token from "claude setup-token" (Pro/Max plan). Leave empty to sign in with /login in the terminal.
+  autostart_claude:
+    name: Start Claude Code on open
+    description: Launch Claude Code in /homeassistant when the panel opens.
+  auto_check_config:
+    name: Check config after each edit
+    description: Run the Home Assistant config check after every YAML edit and send errors back to Claude.
+  protect_secrets:
+    name: Protect secrets
+    description: Block Claude from reading secrets.yaml and auth files in .storage.
+  extra_allowed_commands:
+    name: Commands allowed without confirmation
+    description: Shell command prefixes Claude may run without asking (e.g. "git status").

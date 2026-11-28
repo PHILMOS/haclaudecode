@@ -1,0 +1,43 @@
+name: Claude Code
+version: "0.1.0"
+slug: claude_code
+description: Claude Code dans Home Assistant pour éditer ta configuration, avec validation de chaque modification
+url: https://github.com/PHILMOS/haclaudecode
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: manual
+
+ingress: true
+ingress_port: 7681
+panel_icon: mdi:robot-outline
+panel_title: Claude Code
+panel_admin: true
+
+# Accès à l'API Home Assistant (états, services, reload) et au Supervisor (check config, logs)
+homeassistant_api: true
+hassio_api: true
+hassio_role: homeassistant
+
+map:
+  - type: homeassistant_config
+    read_only: false
+    path: /homeassistant
+  - type: share
+    read_only: true
+
+options:
+  oauth_token: ""
+  autostart_claude: true
+  auto_check_config: true
+  protect_secrets: true
+  extra_allowed_commands: []
+schema:
+  oauth_token: password?
+  autostart_claude: bool
+  auto_check_config: bool
+  protect_secrets: bool
+  extra_allowed_commands:
+    - str

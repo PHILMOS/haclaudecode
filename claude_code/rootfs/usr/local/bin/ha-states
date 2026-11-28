@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# États des entités. ha-states [filtre regex sur entity_id] [--full]
+set -euo pipefail
+f="${1:-.}"; full="${2:-}"
+json="$(ha-api GET /core/api/states)"
+if [ "$full" = "--full" ]; then
+  jq --arg f "$f" '[.[] | select(.entity_id|test($f))]' <<<"$json"
+else
+  jq -r --arg f "$f" '.[] | select(.entity_id|test($f)) | "\(.entity_id)\t\(.state)\t\(.attributes.friendly_name // "")"' <<<"$json"
+fi

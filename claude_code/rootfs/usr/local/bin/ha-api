@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Appel bas niveau : ha-api <METHOD> <chemin supervisor> [json]
+# ex : ha-api GET /core/api/states
+set -euo pipefail
+: "${SUPERVISOR_TOKEN:?SUPERVISOR_TOKEN absent, lancer depuis l add-on}"
+SUPERVISOR_URL="${SUPERVISOR_URL:-http://supervisor}"
+method="$1"; path="$2"; body="${3:-}"
+args=(-sS --fail-with-body -X "$method" -H "Authorization: Bearer ${SUPERVISOR_TOKEN}" -H "Content-Type: application/json")
+[ -n "$body" ] && args+=(--data "$body")
+curl "${args[@]}" "${SUPERVISOR_URL}${path}"

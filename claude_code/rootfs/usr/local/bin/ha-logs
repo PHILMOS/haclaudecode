@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Dernières lignes du journal HA. ha-logs [lignes] [motif]
+set -euo pipefail
+n="${1:-150}"; pat="${2:-}"
+logs="$(curl -sS --fail -H "Authorization: Bearer ${SUPERVISOR_TOKEN}" -H "Accept: text/plain" "${SUPERVISOR_URL:-http://supervisor}/core/logs")"
+if [ -n "$pat" ]; then grep -iE -- "$pat" <<<"$logs" | tail -n "$n"; else tail -n "$n" <<<"$logs"; fi

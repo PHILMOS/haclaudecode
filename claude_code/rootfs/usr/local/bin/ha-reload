@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Recharge un domaine YAML sans redémarrer HA.
+# ha-reload all | automation | script | scene | template | input_boolean | group | core ...
+set -euo pipefail
+d="${1:?usage: ha-reload <domaine|all|core>}"
+ha-check
+case "$d" in
+  all)  ha-api POST /core/api/services/homeassistant/reload_all '{}' ;;
+  core) ha-api POST /core/api/services/homeassistant/reload_core_config '{}' ;;
+  *)    ha-api POST "/core/api/services/${d}/reload" '{}' ;;
+esac >/dev/null
+echo "Rechargé : $d"

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Hook PostToolUse de Claude Code : après édition d'un YAML de /homeassistant,
+# lance la vérification de config. En cas d'erreur, exit 2 => Claude reçoit le message et corrige.
+set -uo pipefail
+[ "${HA_AUTO_CHECK:-1}" = "1" ] || exit 0
+input="$(cat)"
+file="$(jq -r '.tool_input.file_path // empty' <<<"$input" 2>/dev/null)"
+cfg="${HA_CONFIG_DIR:-/homeassistant}"
+case "$file" in
+  "$cfg"/*.yaml|"$cfg"/*.yml) ;;
+  *) exit 0 ;;
+esac
+case "$file" in "$cfg"/.storage/*|"$cfg"/custom_components/*/translations/*) exit 0 ;; esac
+if out="$(ha-check 2>&1)"; then
+  echo "ha-check : configuration valide après modification de ${file#"$cfg"/}."
+  exit 0
+fi
+{
+  echo "La vérification de configuration Home Assistant a échoué après la modification de ${file#"$cfg"/}."
+  echo "$out"
+  echo "Corrige l'erreur avant toute autre action (ne recharge ni ne redémarre HA)."
+} >&2
+exit 2

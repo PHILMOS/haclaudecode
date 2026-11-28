@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Services disponibles. ha-services [domaine]
+set -euo pipefail
+d="${1:-}"
+json="$(ha-api GET /core/api/services)"
+if [ -n "$d" ]; then
+  jq --arg d "$d" '.[] | select(.domain==$d) | .services' <<<"$json"
+else
+  jq -r '.[] | "\(.domain): \(.services|keys|join(", "))"' <<<"$json"
+fi

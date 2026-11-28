@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Vérifie la configuration Home Assistant (équivalent « Vérifier la configuration »).
+set -uo pipefail
+errf="$(mktemp)"; trap 'rm -f "$errf"' EXIT
+out="$(ha-api POST /core/check 2>"$errf")"; rc=$?
+result="$(jq -r '.result // empty' <<<"$out" 2>/dev/null)"
+if [ $rc -eq 0 ] && [ "$result" = "ok" ]; then
+    echo "OK : configuration valide."
+    exit 0
+fi
+msg="$(jq -r '.message // empty' <<<"$out" 2>/dev/null)"
+echo "ERREUR : configuration invalide." >&2
+echo "${msg:-${out:-$(cat "$errf")}}" >&2
+exit 1
